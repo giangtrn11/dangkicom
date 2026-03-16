@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Đăng ký cơm nhà ăn</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+.container{
+background:white;
+width:400px;
+margin:auto;
+margin-top:80px;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+color:#333;
+}
+
+select,button{
+width:80%;
+padding:10px;
+margin:10px;
+font-size:16px;
+}
+
+button{
+background:#2e7d32;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ĐĂNG KÝ CƠM NGÀY MAI</h1>
+
+<p>Thời gian đăng ký: 20h – 8h sáng</p>
+
+<select id="name">
+
+<option>Nguyễn Văn A</option>
+<option>Trần Thị B</option>
+<option>Lê Văn C</option>
+<option>Phạm Văn D</option>
+
+</select>
+
+<br>
+
+<label>
+<input type="radio" name="meal" value="Trưa"> Bữa trưa
+</label>
+
+<label>
+<input type="radio" name="meal" value="Tối"> Bữa tối
+</label>
+
+<br><br>
+
+<button onclick="registerMeal()">Đăng ký</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+function registerMeal(){
+
+var hour = new Date().getHours()
+
+if(hour >= 8 && hour < 20){
+
+document.getElementById("message").innerHTML =
+"Đã hết giờ đăng ký. Vui lòng đăng ký từ 20h tối."
+
+return
+}
+
+var name = document.getElementById("name").value
+
+var meal = document.querySelector('input[name="meal"]:checked')
+
+if(!meal){
+
+alert("Vui lòng chọn bữa ăn")
+
+return
+}
+
+document.getElementById("message").innerHTML =
+"Đăng ký thành công: " + name + " - " + meal.value
+
+}
+
+</script>
+
+</body>
+</html>
